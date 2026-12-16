@@ -185,17 +185,25 @@ img {
 
 .verse-text {
     font-family: var(--font-heading);
-    font-size: clamp(32px, 3.5vw, 54px);
+    font-size: clamp(28px, 2.8vw, 46px);
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.6;
     letter-spacing: -0.03em;
     word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .verse-reference {
+    display: inline-block;
     margin-top: 16px;
-    font-size: 19px;
+    font-size: 18px;
     color: var(--color-text-secondary);
+}
+
+.verse-reference:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
 }
 
 .hero-actions {
@@ -683,4 +691,100 @@ img {
     border: none;
     background: transparent;
     color: #b33a32;
+}
+
+/* ========================================
+   16. Birthday Message
+======================================== */
+
+.birthday-message {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    margin-top: 36px;
+    padding-top: 24px;
+    padding-right: 40px;
+    border-top: 1px solid var(--color-border);
+}
+
+.birthday-message[hidden] {
+    display: none;
+}
+
+.birthday-icon {
+    flex-shrink: 0;
+    color: var(--color-accent);
+}
+
+.birthday-message p {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+/* ========================================
+   17. Bible Reading Status
+======================================== */
+
+#read-button.completed {
+    background-color: #e1ece5;
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+#read-button.completed:hover {
+    background-color: #d3e5da;
+}
+
+.weekly-reading li.today {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.weekly-reading li.today:not(.completed) span {
+    border-color: var(--color-primary);
+}
+
+/* ========================================
+   18. Footer
+======================================== */
+
+.footer {
+    padding-block: 40px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.footer-credit {
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+.footer-credit strong {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.footer-email {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.footer-email:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.footer-source {
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.footer-copyright {
+    margin-top: 8px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
 }

@@ -1,4 +1,16 @@
 // ========================================
+// Common Date Utility
+// ========================================
+
+function getLocalDate(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+// ========================================
 // Current Date
 // ========================================
 
@@ -41,3 +53,26 @@ function displayLandscape() {
 }
 
 displayLandscape();
+
+// ========================================
+// Birthday Message
+// ========================================
+
+function displayBirthdayMessage() {
+    const birthdayMessage = document.getElementById("birthday-message");
+
+    const today = new Date();
+
+    const isBirthday =
+        today.getFullYear() === 2026 &&
+        today.getMonth() === 11 &&
+        today.getDate() === 17;
+
+    birthdayMessage.hidden = !isBirthday;
+}
+
+displayBirthdayMessage();
+
+setInterval(() => {
+    displayBirthdayMessage();
+}, 60000);
