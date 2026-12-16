@@ -12,6 +12,7 @@
     <script src="./js/main.js" defer></script>
     <script src="./js/planner.js" defer></script>
     <script src="./js/bible.js" defer></script>
+    <script src="./js/stocks.js" defer></script>
 </head>
 
 <body>
@@ -103,8 +104,8 @@
                         국내 증시 ↗
                     </a>
 
-                    <a href="https://finance.naver.com/world/" target="_blank" rel="noopener noreferrer">
-                        해외 증시 ↗
+                    <a href="https://stock.naver.com/market/stock/usa" target="_blank" rel="noopener noreferrer">
+                        미국 증시 ↗
                     </a>
                 </div>
 
@@ -264,6 +265,66 @@
             </div>
 
         </form>
+    </dialog>
+    <!-- Stock Dialog -->
+    <dialog id="stock-dialog" aria-labelledby="stock-title">
+
+        <div class="section-header">
+            <h2 id="stock-title">관심 종목 추가</h2>
+
+            <button type="button" id="close-stock" class="todo-delete" aria-label="닫기">
+                ×
+            </button>
+        </div>
+
+        <!-- Stock Search -->
+        <input type="search" id="stock-search" placeholder="종목명 또는 종목코드 검색" aria-label="종목 검색" autocomplete="off">
+
+        <ul id="stock-results"></ul>
+
+        <!-- Manual Registration -->
+        <details id="stock-manual">
+            <summary>직접 입력</summary>
+
+            <form id="stock-form">
+
+                <select id="stock-market" aria-label="주식 시장">
+                    <option value="KR">국내 주식</option>
+                    <option value="US">미국 주식</option>
+                </select>
+
+                <input type="text" id="stock-name" placeholder="종목명" aria-label="종목명" maxlength="40" required>
+
+                <input type="text" id="stock-code" placeholder="종목코드 또는 티커" aria-label="종목코드" maxlength="10" required>
+
+                <button type="submit" class="btn-primary">
+                    관심 종목 추가
+                </button>
+
+            </form>
+        </details>
+    </dialog>
+    <!-- Stock Chart Dialog -->
+    <dialog id="chart-dialog" aria-labelledby="chart-title">
+
+        <div class="section-header">
+            <h2 id="chart-title">주가 차트</h2>
+
+            <button type="button" id="close-chart" class="todo-delete" aria-label="차트 닫기">
+                ×
+            </button>
+        </div>
+
+        <div id="chart-container"></div>
+
+        <div class="chart-footer">
+            <p>지연 시세가 표시될 수 있습니다.</p>
+
+            <a id="chart-detail" target="_blank" rel="noopener noreferrer">
+                상세 정보 ↗
+            </a>
+        </div>
+
     </dialog>
 </body>
 

@@ -1,0 +1,242 @@
+[
+    {
+        "market": "KR",
+        "code": "005930",
+        "name": "삼성전자",
+        "alias": "삼전"
+    },
+    {
+        "market": "KR",
+        "code": "005935",
+        "name": "삼성전자우",
+        "alias": "삼전우"
+    },
+    {
+        "market": "KR",
+        "code": "000660",
+        "name": "SK하이닉스",
+        "alias": "하이닉스 에스케이하이닉스"
+    },
+    {
+        "market": "KR",
+        "code": "005380",
+        "name": "현대차",
+        "alias": "현대자동차"
+    },
+    {
+        "market": "KR",
+        "code": "000270",
+        "name": "기아",
+        "alias": "기아자동차"
+    },
+    {
+        "market": "KR",
+        "code": "035420",
+        "name": "NAVER",
+        "alias": "네이버"
+    },
+    {
+        "market": "KR",
+        "code": "035720",
+        "name": "카카오",
+        "alias": "kakao"
+    },
+    {
+        "market": "KR",
+        "code": "373220",
+        "name": "LG에너지솔루션",
+        "alias": "엘지에너지솔루션"
+    },
+    {
+        "market": "KR",
+        "code": "006400",
+        "name": "삼성SDI",
+        "alias": "삼성에스디아이"
+    },
+    {
+        "market": "KR",
+        "code": "207940",
+        "name": "삼성바이오로직스",
+        "alias": "삼바"
+    },
+    {
+        "market": "KR",
+        "code": "068270",
+        "name": "셀트리온",
+        "alias": "celltrion"
+    },
+    {
+        "market": "KR",
+        "code": "005490",
+        "name": "POSCO홀딩스",
+        "alias": "포스코홀딩스"
+    },
+    {
+        "market": "KR",
+        "code": "105560",
+        "name": "KB금융",
+        "alias": "국민은행"
+    },
+    {
+        "market": "KR",
+        "code": "055550",
+        "name": "신한지주",
+        "alias": "신한금융"
+    },
+    {
+        "market": "KR",
+        "code": "012450",
+        "name": "한화에어로스페이스",
+        "alias": "한화에어로"
+    },
+    {
+        "market": "KR",
+        "code": "034020",
+        "name": "두산에너빌리티",
+        "alias": "두산중공업"
+    },
+    {
+        "market": "KR",
+        "code": "015760",
+        "name": "한국전력",
+        "alias": "한전"
+    },
+    {
+        "market": "KR",
+        "code": "017670",
+        "name": "SK텔레콤",
+        "alias": "SKT"
+    },
+    {
+        "market": "KR",
+        "code": "012330",
+        "name": "현대모비스",
+        "alias": "모비스"
+    },
+    {
+        "market": "KR",
+        "code": "066570",
+        "name": "LG전자",
+        "alias": "엘지전자"
+    },
+    {
+        "market": "US",
+        "code": "AAPL",
+        "name": "애플",
+        "alias": "Apple"
+    },
+    {
+        "market": "US",
+        "code": "MSFT",
+        "name": "마이크로소프트",
+        "alias": "Microsoft"
+    },
+    {
+        "market": "US",
+        "code": "NVDA",
+        "name": "엔비디아",
+        "alias": "NVIDIA"
+    },
+    {
+        "market": "US",
+        "code": "GOOGL",
+        "name": "알파벳 A",
+        "alias": "Alphabet 구글 Google"
+    },
+    {
+        "market": "US",
+        "code": "AMZN",
+        "name": "아마존",
+        "alias": "Amazon.com"
+    },
+    {
+        "market": "US",
+        "code": "META",
+        "name": "메타 플랫폼스",
+        "alias": "Meta Platforms 페이스북"
+    },
+    {
+        "market": "US",
+        "code": "TSLA",
+        "name": "테슬라",
+        "alias": "Tesla"
+    },
+    {
+        "market": "US",
+        "code": "AMD",
+        "name": "AMD",
+        "alias": "Advanced Micro Devices 에이엠디"
+    },
+    {
+        "market": "US",
+        "code": "AVGO",
+        "name": "브로드컴",
+        "alias": "Broadcom"
+    },
+    {
+        "market": "US",
+        "code": "INTC",
+        "name": "인텔",
+        "alias": "Intel"
+    },
+    {
+        "market": "US",
+        "code": "NFLX",
+        "name": "넷플릭스",
+        "alias": "Netflix"
+    },
+    {
+        "market": "US",
+        "code": "PLTR",
+        "name": "팔란티어",
+        "alias": "Palantir Technologies"
+    },
+    {
+        "market": "US",
+        "code": "TSM",
+        "name": "TSMC",
+        "alias": "Taiwan Semiconductor Manufacturing Company 대만반도체"
+    },
+    {
+        "market": "US",
+        "code": "JPM",
+        "name": "JP모건 체이스",
+        "alias": "JPMorgan Chase & Co. 제이피모건"
+    },
+    {
+        "market": "US",
+        "code": "V",
+        "name": "비자",
+        "alias": "Visa Inc."
+    },
+    {
+        "market": "US",
+        "code": "KO",
+        "name": "코카콜라",
+        "alias": "The Coca-Cola Company"
+    },
+    {
+        "market": "US",
+        "code": "COST",
+        "name": "코스트코",
+        "alias": "Costco Wholesale"
+    },
+    {
+        "market": "US",
+        "code": "WMT",
+        "name": "월마트",
+        "alias": "Walmart"
+    },
+    {
+        "market": "US",
+        "code": "JNJ",
+        "name": "존슨앤드존슨",
+        "alias": "Johnson & Johnson"
+    },
+    {
+        "market": "US",
+        "code": "XOM",
+        "name": "엑슨모빌",
+        "alias": "ExxonMobil Holdings"
+    }
+]
