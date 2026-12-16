@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Grace</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="./js/main.js" defer></script>
+    <script src="./js/planner.js" defer></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#home" class="logo">Daily Grace</a>
+
+            <nav class="nav" aria-label="주 메뉴">
+                <a href="#home" class="nav-link active">홈</a>
+                <a href="#bible" class="nav-link">성경</a>
+                <a href="#stocks" class="nav-link">주식</a>
+                <a href="#exercise" class="nav-link">운동</a>
+                <a href="#planner" class="nav-link">메모</a>
+            </nav>
+
+            <time id="today-date" class="today-date"></time>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main id="home">
+        <!-- Hero Section -->
+        <section id="bible" class="hero">
+            <div class="container hero-inner">
+                <!-- Today's Verse -->
+                <div class="hero-content">
+                    <h2 class="hero-label">오늘의 말씀</h2>
+
+                    <p id="verse-text" class="verse-text">
+                        항상 기뻐하라<br>
+                        쉬지 말고 기도하라
+                    </p>
+
+                    <p id="verse-reference" class="verse-reference">
+                        데살로니가전서 5:16-17
+                    </p>
+
+                    <div class="hero-actions">
+                        <button type="button" id="read-button" class="btn-primary">
+                            ✓ 읽기 완료
+                        </button>
+
+                        <a href="#reading" class="btn-text">
+                            기록 보기 ›
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Daily Landscape -->
+                <div class="hero-visual">
+                    <img id="landscape" alt="">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <div class="container dashboard">
+
+            <!-- Stocks -->
+            <section id="stocks" class="dashboard-section">
+                <div class="section-header">
+                    <h2>관심 종목</h2>
+
+                    <button type="button" id="add-stock" class="btn-link">
+                        + 종목 추가
+                    </button>
+                </div>
+
+                <div class="market-links">
+                    <a href="https://stock.naver.com/market/stock/kr" target="_blank" rel="noopener noreferrer">
+                        국내 증시 ↗
+                    </a>
+
+                    <a href="https://finance.naver.com/world/" target="_blank" rel="noopener noreferrer">
+                        해외 증시 ↗
+                    </a>
+                </div>
+
+                <ul id="stock-list" class="stock-list"></ul>
+
+                <p id="stock-empty" class="empty-message">
+                    등록된 관심 종목이 없습니다.
+                </p>
+            </section>
+
+            <!-- Bible Record -->
+            <section id="reading" class="dashboard-section">
+                <div class="section-header">
+                    <h2>이번 주 읽기</h2>
+                </div>
+
+                <div class="reading-summary">
+                    <strong id="reading-count">0</strong>
+                    <span>/ 7</span>
+                </div>
+
+                <ul id="weekly-reading" class="weekly-reading">
+                    <li>월<span></span></li>
+                    <li>화<span></span></li>
+                    <li>수<span></span></li>
+                    <li>목<span></span></li>
+                    <li>금<span></span></li>
+                    <li>토<span></span></li>
+                    <li>일<span></span></li>
+                </ul>
+            </section>
+
+            <!-- Exercise -->
+            <section id="exercise" class="dashboard-section">
+                <div class="section-header">
+                    <h2>실내 자전거</h2>
+
+                    <button type="button" id="add-exercise" class="btn-primary">
+                        운동 기록하기
+                    </button>
+                </div>
+
+                <p class="exercise-label">오늘 운동</p>
+
+                <div class="exercise-stats">
+                    <div>
+                        <strong id="exercise-time">0</strong>분
+                    </div>
+
+                    <div>
+                        <strong id="exercise-distance">0</strong>km
+                    </div>
+                </div>
+
+                <div class="goal-info">
+                    <span>오늘 목표</span>
+                    <span id="goal-percent">0%</span>
+                </div>
+
+                <progress id="exercise-progress" value="0" max="100" aria-label="오늘 운동 목표 달성률">
+                </progress>
+            </section>
+
+        </div>
+        <!-- Planner -->
+        <div id="planner" class="container planner">
+
+            <!-- Todo -->
+            <section class="planner-section">
+                <div class="section-header">
+                    <h2>오늘의 할 일</h2>
+                    <span id="todo-count">0 / 0</span>
+                </div>
+
+                <input type="date" id="todo-date" aria-label="할 일 날짜">
+
+                <form id="todo-form" class="todo-form">
+                    <input type="text" id="todo-input" placeholder="할 일을 입력하세요." aria-label="새 할 일" maxlength="100"
+                        required>
+
+                    <button type="submit" class="btn-primary">
+                        추가
+                    </button>
+                </form>
+
+                <ul id="todo-list"></ul>
+            </section>
+
+            <!-- Memo -->
+            <section class="planner-section">
+                <div class="section-header">
+                    <h2>메모</h2>
+
+                    <button type="button" id="new-memo" class="btn-link">
+                        + 새 메모
+                    </button>
+                </div>
+
+                <ul id="memo-list"></ul>
+
+                <p id="memo-empty" class="empty-message">
+                    저장된 메모가 없습니다.
+                </p>
+
+                <p id="memo-status" role="status"></p>
+            </section>
+
+        </div>
+
+    </main>
+    <!-- Memo Dialog -->
+    <dialog id="memo-dialog" aria-labelledby="memo-title">
+        <form id="memo-form">
+
+            <div class="section-header">
+                <h2 id="memo-title">새 메모</h2>
+
+                <button type="button" id="close-memo" class="todo-delete" aria-label="닫기">
+                    ×
+                </button>
+            </div>
+
+            <textarea id="memo" placeholder="메모를 입력하세요." aria-label="메모 내용" maxlength="5000" required></textarea>
+
+            <div class="memo-actions">
+                <button type="button" id="delete-memo" hidden>
+                    삭제
+                </button>
+
+                <button type="button" id="cancel-memo" class="btn-link">
+                    취소
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    저장
+                </button>
+            </div>
+
+        </form>
+    </dialog>
+</body>
+
+</html>
