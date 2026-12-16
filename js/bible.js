@@ -8,6 +8,28 @@ const weeklyReading = document.querySelectorAll("#weekly-reading li");
 
 const READING_KEY = "daily-grace:reading";
 
+// ========================================
+// Calendar Elements
+// ========================================
+
+const calendarTitle = document.getElementById("calendar-title");
+const calendarDays = document.getElementById("calendar-days");
+
+const prevMonth = document.getElementById("prev-month");
+const nextMonth = document.getElementById("next-month");
+
+const monthlyCount = document.getElementById("monthly-count");
+const totalCount = document.getElementById("total-count");
+
+const readingMonthLabel =
+    document.getElementById("reading-month-label");
+
+
+// Calendar State
+const calendarDate = new Date();
+
+calendarDate.setDate(1);
+
 
 // ========================================
 // Reading Storage
@@ -118,6 +140,8 @@ function renderReading() {
     });
 
     readingCount.textContent = count;
+
+    renderCalendar();
 }
 
 // ========================================
@@ -216,3 +240,109 @@ async function displayTodayVerse() {
 }
 
 displayTodayVerse();
+
+// ========================================
+// Render Monthly Calendar
+// ========================================
+
+function renderCalendar() {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    const today = getLocalDate();
+
+    const firstDay = new Date(year, month, 1).getDay();
+
+    const lastDate = new Date(
+        year,
+        month + 1,
+        0
+    ).getDate();
+
+    const records = new Set(readingRecords);
+
+    calendarTitle.textContent =
+        `${year}년 ${month + 1}월`;
+
+    calendarDays.replaceChildren();
+
+    let count = 0;
+
+    // Empty cells
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("span");
+
+        calendarDays.appendChild(empty);
+    }
+
+    // Calendar days
+    for (let day = 1; day <= lastDate; day++) {
+        const date = new Date(year, month, day);
+        const dateString = getLocalDate(date);
+
+        const cell = document.createElement("span");
+
+        cell.className = "calendar-day";
+        cell.textContent = day;
+
+        // Today
+        if (dateString === today) {
+            cell.classList.add("today");
+            cell.setAttribute("aria-current", "date");
+        }
+
+        // Completed
+        if (records.has(dateString)) {
+            cell.classList.add("completed");
+            count++;
+        }
+
+        // Future
+        if (dateString > today) {
+            cell.classList.add("future");
+        }
+
+        cell.title = records.has(dateString)
+            ? `${dateString} 읽기 완료`
+            : dateString;
+
+        calendarDays.appendChild(cell);
+    }
+
+    // Statistics
+    monthlyCount.textContent = `${count}일`;
+    totalCount.textContent = `${records.size}일`;
+
+    // Current Month
+    const now = new Date();
+
+    const isCurrentMonth =
+        year === now.getFullYear() &&
+        month === now.getMonth();
+
+    nextMonth.disabled = isCurrentMonth;
+
+    readingMonthLabel.textContent = isCurrentMonth
+        ? "이번 달"
+        : `${month + 1}월`;
+}
+
+// ========================================
+// Calendar Navigation
+// ========================================
+
+prevMonth.addEventListener("click", () => {
+    calendarDate.setMonth(
+        calendarDate.getMonth() - 1
+    );
+
+    renderCalendar();
+});
+
+nextMonth.addEventListener("click", () => {
+    calendarDate.setMonth(
+        calendarDate.getMonth() + 1
+    );
+
+    renderCalendar();
+});

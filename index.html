@@ -13,6 +13,7 @@
     <script src="./js/planner.js" defer></script>
     <script src="./js/bible.js" defer></script>
     <script src="./js/stocks.js" defer></script>
+    <script src="./js/exercise.js" defer></script>
 </head>
 
 <body>
@@ -136,37 +137,138 @@
                     <li>토<span></span></li>
                     <li>일<span></span></li>
                 </ul>
+                <!-- Monthly Reading Calendar -->
+                <div class="reading-calendar">
+
+                    <div class="calendar-header">
+                        <button type="button" id="prev-month" class="calendar-nav" aria-label="이전 달">
+                            ‹
+                        </button>
+
+                        <h3 id="calendar-title"></h3>
+
+                        <button type="button" id="next-month" class="calendar-nav" aria-label="다음 달">
+                            ›
+                        </button>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>일</span>
+                        <span>월</span>
+                        <span>화</span>
+                        <span>수</span>
+                        <span>목</span>
+                        <span>금</span>
+                        <span>토</span>
+                    </div>
+
+                    <div id="calendar-days" class="calendar-days"></div>
+
+                    <div class="reading-statistics">
+                        <div>
+                            <span id="reading-month-label">이번 달</span>
+                            <strong id="monthly-count">0일</strong>
+                        </div>
+
+                        <div>
+                            <span>누적 읽기</span>
+                            <strong id="total-count">0일</strong>
+                        </div>
+                    </div>
+
+                </div>
             </section>
 
             <!-- Exercise -->
             <section id="exercise" class="dashboard-section">
+
                 <div class="section-header">
                     <h2>실내 자전거</h2>
 
-                    <button type="button" id="add-exercise" class="btn-primary">
-                        운동 기록하기
+                    <button type="button" id="set-goal" class="btn-link">
+                        목표 설정
                     </button>
                 </div>
 
-                <p class="exercise-label">오늘 운동</p>
+                <!-- Daily Exercise -->
+                <div class="goal-info">
+                    <span>오늘 운동</span>
+                    <span id="exercise-goal">목표 30분</span>
+                </div>
 
-                <div class="exercise-stats">
+                <div class="exercise-summary">
                     <div>
                         <strong id="exercise-time">0</strong>분
                     </div>
 
-                    <div>
-                        <strong id="exercise-distance">0</strong>km
-                    </div>
-                </div>
-
-                <div class="goal-info">
-                    <span>오늘 목표</span>
-                    <span id="goal-percent">0%</span>
+                    <strong id="goal-percent">0%</strong>
                 </div>
 
                 <progress id="exercise-progress" value="0" max="100" aria-label="오늘 운동 목표 달성률">
                 </progress>
+
+                <!-- Exercise Timer -->
+                <div class="exercise-timer">
+
+                    <h3>운동 타이머</h3>
+
+                    <div id="timer-display" role="timer">
+                        30:00
+                    </div>
+
+                    <div class="timer-presets">
+                        <button type="button" data-minutes="10">10분</button>
+                        <button type="button" data-minutes="20">20분</button>
+                        <button type="button" data-minutes="30" class="selected">30분</button>
+                        <button type="button" data-minutes="60">60분</button>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button type="button" id="timer-toggle" class="btn-primary">
+                            시작
+                        </button>
+
+                        <button type="button" id="timer-reset" class="timer-reset">
+                            초기화
+                        </button>
+                    </div>
+
+                    <p id="timer-status" role="status"></p>
+
+                </div>
+                <!-- Weekly Exercise Chart -->
+                <div class="weekly-exercise">
+
+                    <h3>이번 주 운동</h3>
+
+                    <div id="exercise-chart"></div>
+
+                    <div class="reading-statistics">
+                        <div>
+                            <span>주간 운동 시간</span>
+                            <strong id="weekly-minutes">0분</strong>
+                        </div>
+
+                        <div>
+                            <span>운동 일수</span>
+                            <strong id="weekly-days">0일</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Exercise History -->
+                <div class="exercise-actions">
+
+                    <button type="button" id="view-exercise" class="btn-link">
+                        운동 기록 보기 ›
+                    </button>
+
+                    <button type="button" id="manual-exercise" class="btn-link">
+                        + 직접 기록
+                    </button>
+
+                </div>
             </section>
 
         </div>
@@ -326,6 +428,115 @@
         </div>
 
     </dialog>
+    <!-- Exercise Goal Dialog -->
+    <dialog id="goal-dialog" aria-labelledby="goal-title">
+
+        <form id="goal-form">
+
+            <div class="section-header">
+                <h2 id="goal-title">운동 목표 설정</h2>
+
+                <button type="button" id="close-goal" class="todo-delete" aria-label="닫기">
+                    ×
+                </button>
+            </div>
+
+            <label for="goal-input">하루 운동 목표</label>
+
+            <div class="goal-input-group">
+                <input type="number" id="goal-input" min="10" max="1440" step="10" placeholder="예: 30" required>
+
+                <span>분</span>
+            </div>
+
+            <p class="input-guide">
+                10분 단위로 입력해 주세요.
+            </p>
+
+            <div class="memo-actions">
+                <button type="button" id="cancel-goal" class="btn-link">
+                    취소
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    저장
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
 </body>
+<!-- Exercise Record Dialog -->
+<dialog id="record-dialog" aria-labelledby="record-title">
+
+    <div class="section-header">
+        <h2 id="record-title">운동 기록 추가</h2>
+
+        <button type="button" id="close-record" class="todo-delete" aria-label="닫기">
+            ×
+        </button>
+    </div>
+
+    <form id="record-form">
+
+        <label for="record-date">운동 날짜</label>
+
+        <input type="date" id="record-date" required>
+
+        <label for="record-minutes">운동 시간 (분)</label>
+
+        <input type="number" id="record-minutes" min="10" max="1440" step="10" placeholder="예: 30" required>
+
+        <p class="input-guide">
+            10분 단위로 입력해 주세요.
+        </p>
+
+        <div class="memo-actions">
+
+            <button type="button" id="cancel-record" class="btn-link">
+                취소
+            </button>
+
+            <button type="submit" class="btn-primary">
+                저장
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- Exercise History Dialog -->
+<dialog id="history-dialog" aria-labelledby="history-title">
+
+    <div class="section-header">
+        <h2 id="history-title">운동 기록</h2>
+
+        <button type="button" id="close-history" class="todo-delete" aria-label="닫기">
+            ×
+        </button>
+    </div>
+
+    <ul id="exercise-history"></ul>
+
+    <p id="history-empty" class="empty-message">
+        아직 운동 기록이 없습니다.
+    </p>
+
+    <div class="reading-statistics">
+        <div>
+            <span>누적 운동 시간</span>
+            <strong id="total-exercise-time">0분</strong>
+        </div>
+
+        <div>
+            <span>누적 운동 일수</span>
+            <strong id="total-exercise-days">0일</strong>
+        </div>
+    </div>
+
+</dialog>
 
 </html>

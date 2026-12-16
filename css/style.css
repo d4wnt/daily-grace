@@ -422,36 +422,6 @@ img {
    11. Exercise
 ======================================== */
 
-.exercise-label {
-    font-size: 17px;
-    color: var(--color-text-secondary);
-}
-
-.exercise-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-top: 12px;
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.exercise-stats div {
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.exercise-stats div+div {
-    padding-left: 28px;
-    border-left: 1px solid var(--color-border);
-}
-
-.exercise-stats strong {
-    margin-right: 4px;
-    font-size: 36px;
-    line-height: 1.2;
-}
-
 .goal-info {
     display: flex;
     justify-content: space-between;
@@ -978,4 +948,435 @@ img {
 
 .chart-footer a:hover {
     text-decoration: underline;
+}
+
+/* ========================================
+   23. Reading Calendar
+======================================== */
+
+.reading-calendar {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.calendar-header h3 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.calendar-nav {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.calendar-nav:hover {
+    background-color: #e1ece5;
+}
+
+.calendar-nav:disabled {
+    color: #b5b4aa;
+    cursor: default;
+    background: transparent;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+    row-gap: 6px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 12px;
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.calendar-day {
+    display: grid;
+    place-items: center;
+    width: min(36px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.calendar-day.today {
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.calendar-day.completed {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.calendar-day.future {
+    color: #a6a39b;
+}
+
+
+/* ========================================
+   24. Reading Statistics
+======================================== */
+
+.reading-statistics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.reading-statistics div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reading-statistics div+div {
+    border-left: 1px solid var(--color-border);
+}
+
+.reading-statistics span {
+    color: var(--color-text-secondary);
+    font-size: 15px;
+}
+
+.reading-statistics strong {
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ========================================
+   25. Exercise Timer
+======================================== */
+
+.exercise-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+}
+
+.exercise-summary div {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#exercise-time {
+    margin-right: 6px;
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+.exercise-timer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.exercise-timer h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#timer-display {
+    margin-block: 16px;
+    color: var(--color-primary);
+    font-size: clamp(46px, 4.5vw, 68px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+}
+
+.timer-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.timer-presets button {
+    padding: 10px 4px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: 16px;
+}
+
+.timer-presets button:hover,
+.timer-presets button.selected {
+    border-color: var(--color-primary);
+    background-color: #e1ece5;
+    color: var(--color-primary);
+}
+
+.timer-presets button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.timer-controls button {
+    flex: 1;
+}
+
+.timer-reset {
+    padding: 14px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+.timer-reset:hover {
+    background-color: #ece7de;
+}
+
+#timer-status {
+    min-height: 28px;
+    margin-top: 14px;
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ========================================
+   26. Exercise Goal Dialog
+======================================== */
+
+#goal-dialog {
+    width: min(420px, 90%);
+    padding: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+#goal-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+#goal-dialog label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.goal-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#goal-input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-size: 20px;
+}
+
+#goal-input:focus {
+    outline: 2px solid var(--color-primary);
+}
+
+.goal-input-group span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ========================================
+   27. Exercise Records
+======================================== */
+
+.exercise-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+#record-dialog,
+#history-dialog {
+    width: min(520px, 92%);
+    max-height: 85dvh;
+    padding: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+#record-dialog::backdrop,
+#history-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+#record-form {
+    display: grid;
+    gap: 12px;
+}
+
+#record-form label {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#record-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-white);
+    color: var(--color-text);
+}
+
+#record-form input:focus {
+    outline: 2px solid var(--color-primary);
+}
+
+#exercise-history {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 16px;
+}
+
+.history-item strong {
+    color: var(--color-primary);
+}
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ========================================
+   28. Weekly Exercise Chart
+======================================== */
+
+.weekly-exercise {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+.weekly-exercise h3 {
+    margin-bottom: 20px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+#exercise-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-value {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.chart-track {
+    display: flex;
+    align-items: flex-end;
+    width: min(26px, 75%);
+    height: 120px;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: #eae5dc;
+}
+
+.chart-bar {
+    width: 100%;
+    border-radius: 6px;
+    background-color: #8bb3a2;
+}
+
+.chart-column.today .chart-bar {
+    background-color: var(--color-primary);
+}
+
+.chart-label {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+}
+
+.chart-column.today .chart-label {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ========================================
+   29. Input Guide
+======================================== */
+
+.input-guide {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
 }
