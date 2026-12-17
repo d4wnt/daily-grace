@@ -4,20 +4,26 @@
 
 :root {
     /* Colors */
-    --color-background: #faf6ef;
-    --color-primary: #005c46;
-    --color-primary-hover: #004735;
-    --color-accent: #e8784e;
+    --color-background: #fcfaf6;
+    --color-primary: #79553e;
+    --color-primary-hover: #5e3e2c;
+    --color-accent: #b87d50;
 
-    --color-text: #1c1b18;
-    --color-text-secondary: #57534e;
-    --color-border: #ded8ce;
+    --color-text: #302721;
+    --color-text-secondary: #665c54;
+    --color-border: #ded5cb;
     --color-white: #ffffff;
+
+    /* Additional Colors */
+    --color-surface: #f2ebe2;
+    --color-surface-hover: #e9ddd0;
+    --color-sage: #607653;
+    --color-sage-light: #e9ede3;
 
     /* Typography */
     --font-body: "Pretendard", "Malgun Gothic", sans-serif;
     --font-heading: "Noto Serif KR", "Batang", serif;
-    --font-logo: "Playfair Display", Georgia, serif;
+    --font-logo: "Libre Baskerville", Georgia, serif;
 
     /* Layout */
     --container-width: 1440px;
@@ -52,9 +58,14 @@ ul {
 body {
     font-family: var(--font-body);
     font-size: 18px;
-    line-height: 1.6;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: -0.015em;
     color: var(--color-text);
     background-color: var(--color-background);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -110,43 +121,10 @@ img {
 
 .logo {
     font-family: var(--font-logo);
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 700;
-    letter-spacing: -1px;
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 48px;
-}
-
-.nav-link {
-    position: relative;
-    padding-block: 12px;
-    font-size: 19px;
-    font-weight: 600;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    color: var(--color-primary);
-}
-
-.nav-link.active::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background-color: var(--color-primary);
-    border-radius: 2px;
-}
-
-.today-date {
-    font-size: 18px;
-    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.3;
 }
 
 /* ========================================
@@ -171,8 +149,9 @@ img {
     align-items: center;
     gap: 12px;
     margin-bottom: 24px;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 600;
+    letter-spacing: -0.025em;
 }
 
 .hero-label::before {
@@ -185,10 +164,11 @@ img {
 
 .verse-text {
     font-family: var(--font-heading);
-    font-size: clamp(28px, 2.8vw, 46px);
-    font-weight: 600;
-    line-height: 1.6;
-    letter-spacing: -0.03em;
+    font-size: clamp(28px, 2.7vw, 42px);
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: -0.035em;
+
     word-break: keep-all;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -197,7 +177,9 @@ img {
 .verse-reference {
     display: inline-block;
     margin-top: 16px;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--color-text-secondary);
 }
 
@@ -209,7 +191,6 @@ img {
 .hero-actions {
     display: flex;
     align-items: center;
-    gap: 28px;
     margin-top: 32px;
 }
 
@@ -243,26 +224,45 @@ img {
 ======================================== */
 
 .btn-primary {
-    padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 12px 28px;
+
     border: none;
-    border-radius: var(--radius-medium);
+    border-radius: 999px;
+
     background-color: var(--color-primary);
     color: var(--color-white);
-    font-size: 18px;
+
+    font-size: 17px;
     font-weight: 600;
+    letter-spacing: -0.02em;
+
+    transition: background-color 0.2s ease,
+        transform 0.15s ease;
 }
 
 .btn-primary:hover {
     background-color: var(--color-primary-hover);
 }
 
-.btn-text {
-    font-size: 18px;
-    font-weight: 500;
+.btn-primary:active {
+    transform: scale(0.98);
 }
 
-.btn-text:hover {
-    color: var(--color-primary);
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
 }
 
 /* ========================================
@@ -271,25 +271,28 @@ img {
 
 .dashboard {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 32px;
-    margin-bottom: 64px;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    margin-block: 32px 72px;
 }
 
+.dashboard-column,
 .dashboard-section {
-    padding-inline: 32px;
+    min-width: 0;
 }
 
-.dashboard-section:first-child {
-    padding-left: 0;
+.dashboard-main {
+    padding-right: 36px;
 }
 
-.dashboard-section:last-child {
-    padding-right: 0;
+.dashboard-side {
+    padding-left: 36px;
+    border-left: 1px solid var(--color-border);
 }
 
 .dashboard-section+.dashboard-section {
-    border-left: 1px solid var(--color-border);
+    margin-top: 36px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
 }
 
 .section-header {
@@ -302,15 +305,16 @@ img {
 }
 
 .section-header h2 {
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.035em;
 }
 
 .section-header .btn-primary {
     padding: 10px 18px;
     font-size: 16px;
-    border-radius: var(--radius-small);
+    border-radius: 999px;
 }
 
 .btn-link {
@@ -367,20 +371,19 @@ img {
 .reading-summary {
     display: flex;
     align-items: baseline;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 24px;
+    gap: 5px;
+    margin: 0;
 }
 
 .reading-summary strong {
     color: var(--color-primary);
-    font-size: 72px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .reading-summary span {
-    font-size: 32px;
+    font-size: 18px;
     font-weight: 600;
 }
 
@@ -421,6 +424,23 @@ img {
 /* ========================================
    11. Exercise
 ======================================== */
+
+.exercise-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.exercise-main {
+    min-width: 0;
+    padding-right: 24px;
+}
+
+.exercise-side {
+    min-width: 0;
+    padding-left: 24px;
+    border-left: 1px solid var(--color-border);
+}
 
 .goal-info {
     display: flex;
@@ -464,26 +484,6 @@ img {
    12. Planner
 ======================================== */
 
-.planner {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-bottom: 80px;
-}
-
-.planner-section {
-    padding-top: 32px;
-    border-top: 1px solid var(--color-border);
-}
-
-.planner-section:first-child {
-    padding-right: 32px;
-}
-
-.planner-section:last-child {
-    padding-left: 32px;
-    border-left: 1px solid var(--color-border);
-}
-
 #todo-count,
 #memo-status {
     color: var(--color-primary);
@@ -513,25 +513,74 @@ img {
 ======================================== */
 
 #todo-date {
+    min-height: 44px;
     margin-bottom: 16px;
-    padding: 8px 12px;
+    padding: 8px 16px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+
+    background-color: transparent;
+    color: var(--color-text-secondary);
+
     font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
 }
 
 .todo-form {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px;
     margin-bottom: 16px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    background-color: var(--color-surface);
+
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.todo-form:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(121, 85, 62, 0.1);
 }
 
 #todo-input {
     flex: 1;
     min-width: 0;
+
+    padding: 10px 8px 10px 16px;
+
+    border: none;
+    background-color: transparent;
+
+    font-size: 17px;
+    color: var(--color-text);
 }
 
-.todo-form button {
-    padding: 12px 22px;
-    white-space: nowrap;
+#todo-input:focus {
+    outline: none;
+}
+
+#todo-input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.todo-form .todo-add {
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+
+    border-radius: 50%;
 }
 
 .todo-item {
@@ -594,7 +643,7 @@ img {
 }
 
 .memo-item button:hover {
-    background-color: rgba(0, 92, 70, 0.05);
+    background-color: rgba(121, 85, 62, 0.05);
 }
 
 .memo-preview {
@@ -698,13 +747,13 @@ img {
 ======================================== */
 
 #read-button.completed {
-    background-color: #e1ece5;
-    color: var(--color-primary);
-    box-shadow: inset 0 0 0 1px var(--color-primary);
+    background-color: var(--color-sage-light);
+    color: #465b3b;
+    box-shadow: none;
 }
 
 #read-button.completed:hover {
-    background-color: #d3e5da;
+    background-color: #dce4d4;
 }
 
 .weekly-reading li.today {
@@ -821,7 +870,7 @@ img {
 }
 
 .stock-result:hover {
-    background-color: rgba(0, 92, 70, 0.06);
+    background-color: rgba(121, 85, 62, 0.06);
 }
 
 .stock-code {
@@ -898,7 +947,7 @@ img {
 
 .chart-button:hover {
     border-color: var(--color-primary);
-    background-color: #e1ece5;
+    background-color: var(--color-surface);
 }
 
 .stock-item a.chart-button {
@@ -955,8 +1004,8 @@ img {
 ======================================== */
 
 .reading-calendar {
-    margin-top: 32px;
-    padding-top: 24px;
+    margin-top: 24px;
+    padding-top: 16px;
     border-top: 1px solid var(--color-border);
 }
 
@@ -986,7 +1035,7 @@ img {
 }
 
 .calendar-nav:hover {
-    background-color: #e1ece5;
+    background-color: var(--color-surface);
 }
 
 .calendar-nav:disabled {
@@ -1000,7 +1049,7 @@ img {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     justify-items: center;
-    row-gap: 6px;
+    row-gap: 4px;
 }
 
 .calendar-weekdays {
@@ -1093,8 +1142,8 @@ img {
 }
 
 .exercise-timer {
-    margin-top: 32px;
-    padding-top: 24px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--color-border);
     text-align: center;
 }
@@ -1107,61 +1156,103 @@ img {
 #timer-display {
     margin-block: 16px;
     color: var(--color-primary);
-    font-size: clamp(46px, 4.5vw, 68px);
+
+    font-family: var(--font-body);
+    font-size: clamp(48px, 4.5vw, 64px);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
 }
 
 .timer-presets {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+
+    gap: 4px;
+    padding: 5px;
+
+    background-color: var(--color-surface);
+    border-radius: 999px;
 }
 
 .timer-presets button {
-    padding: 10px 4px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-small);
+    min-height: 44px;
+    padding: 8px 4px;
+
+    border: none;
+    border-radius: 999px;
+
     background-color: transparent;
-    color: var(--color-text);
+    color: var(--color-text-secondary);
+
     font-size: 16px;
+    font-weight: 500;
+
+    transition: background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-.timer-presets button:hover,
-.timer-presets button.selected {
-    border-color: var(--color-primary);
-    background-color: #e1ece5;
+.timer-presets button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.timer-presets button.selected,
+.timer-presets button.selected:hover {
+    background-color: var(--color-white);
     color: var(--color-primary);
+    font-weight: 600;
+
+    box-shadow:
+        0 2px 6px rgba(70, 45, 25, 0.12),
+        0 1px 2px rgba(70, 45, 25, 0.06);
 }
 
 .timer-presets button:disabled {
-    cursor: default;
-    opacity: 0.6;
+    cursor: not-allowed;
+    opacity: 0.65;
 }
 
 .timer-controls {
     display: flex;
-    justify-content: center;
-    gap: 12px;
+    align-items: center;
+    gap: 16px;
     margin-top: 20px;
 }
 
-.timer-controls button {
+#timer-toggle {
     flex: 1;
+    min-height: 52px;
+    font-size: 18px;
+    white-space: nowrap;
 }
 
 .timer-reset {
-    padding: 14px 20px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-medium);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 10px 14px;
+
+    border: none;
+    border-radius: 999px;
+
     background-color: transparent;
-    color: var(--color-text);
+    color: var(--color-text-secondary);
+
+    font-size: 17px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease;
 }
 
 .timer-reset:hover {
-    background-color: #ece7de;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
 }
 
 #timer-status {
@@ -1309,12 +1400,6 @@ img {
    28. Weekly Exercise Chart
 ======================================== */
 
-.weekly-exercise {
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--color-border);
-}
-
 .weekly-exercise h3 {
     margin-bottom: 20px;
     font-size: 19px;
@@ -1344,7 +1429,7 @@ img {
     display: flex;
     align-items: flex-end;
     width: min(26px, 75%);
-    height: 120px;
+    height: clamp(128px, 11vw, 160px);
     overflow: hidden;
     border-radius: 6px;
     background-color: #eae5dc;
@@ -1353,7 +1438,7 @@ img {
 .chart-bar {
     width: 100%;
     border-radius: 6px;
-    background-color: #8bb3a2;
+    background-color: #b99a7e;
 }
 
 .chart-column.today .chart-bar {
@@ -1379,4 +1464,224 @@ img {
     font-size: 14px;
     color: var(--color-text-secondary);
     line-height: 1.5;
+}
+
+/* ========================================
+   30. Dashboard Responsive Layout
+======================================== */
+
+@media (max-width: 1200px) {
+    .exercise-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .exercise-main {
+        padding-right: 0;
+    }
+
+    .exercise-side {
+        margin-top: 24px;
+        padding: 24px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-main {
+        padding-right: 0;
+    }
+
+    .dashboard-side {
+        margin-top: 36px;
+        padding: 32px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+/* ========================================
+   31. Dashboard Icons
+======================================== */
+
+#exercise {
+    --icon: url("../assets/icons/bike.svg");
+}
+
+#stocks {
+    --icon: url("../assets/icons/stocks.svg");
+}
+
+#planner {
+    --icon: url("../assets/icons/memo.svg");
+}
+
+#reading {
+    --icon: url("../assets/icons/book.svg");
+}
+
+#todo {
+    --icon: url("../assets/icons/todo.svg");
+}
+
+.dashboard-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-section h2::before,
+.timer-controls button::before {
+    content: "";
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.dashboard-section h2::before {
+    color: var(--color-primary);
+}
+
+/* ========================================
+   32. Timer Icons
+======================================== */
+
+#timer-toggle {
+    --icon: url("../assets/icons/play.svg");
+    padding-inline: 12px;
+}
+
+#timer-reset {
+    --icon: url("../assets/icons/reset.svg");
+    padding-inline: 6px;
+}
+
+.exercise-timer:has(.timer-presets button:disabled) #timer-toggle {
+    --icon: url("../assets/icons/pause.svg");
+}
+
+.timer-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ========================================
+   33. Dashboard Spacing
+======================================== */
+
+.dashboard-section>.section-header {
+    margin-bottom: 16px;
+}
+
+/* ========================================
+   34. Responsive Hero & Layout
+======================================== */
+
+@media (max-width: 900px) {
+
+    :root {
+        --container-padding: clamp(16px, 5vw, 36px);
+    }
+
+    .header-inner {
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        padding-block: 12px;
+        gap: 16px;
+    }
+
+    .hero-label {
+        margin-bottom: 12px;
+        font-size: 18px;
+    }
+
+    .verse-text {
+        font-size: clamp(24px, 6.5vw, 32px);
+    }
+
+    .hero-actions {
+        margin-top: 18px;
+    }
+
+    .birthday-message {
+        margin-top: 18px;
+        padding: 14px 0 0;
+    }
+
+    .hero-visual img {
+        display: block;
+        width: 100%;
+        margin: 0;
+        mask-image: none;
+    }
+
+    .dashboard {
+        margin-block: 20px 44px;
+    }
+}
+
+/* ========================================
+   35. Mobile Dashboard
+======================================== */
+
+@media (max-width: 600px) {
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+    .dashboard-section+.dashboard-section,
+    .dashboard-side {
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .stock-item a:not(.chart-button) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .calendar-nav,
+    .todo-delete {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    dialog[id] {
+        padding: 18px;
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+
+    .memo-actions,
+    .history-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    #stock-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #chart-title,
+    .memo-preview {
+        overflow-wrap: anywhere;
+    }
 }

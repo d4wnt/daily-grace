@@ -11,37 +11,17 @@ function getLocalDate(date = new Date()) {
 }
 
 // ========================================
-// Current Date
-// ========================================
-
-function displayTodayDate() {
-    const dateElement = document.getElementById("today-date");
-    const today = new Date();
-
-    const options = {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long"
-    };
-
-    dateElement.textContent = today.toLocaleDateString("ko-KR", options);
-}
-
-displayTodayDate();
-
-// ========================================
 // Daily Landscape
 // ========================================
 
 const landscapes = [
-    "church.webp",
-    "como.webp",
-    "alps.webp",
-    "provence.webp",
-    "hallstatt.webp",
-    "tuscany.webp",
-    "cotswolds.webp"
+    "cotswolds.webp",  // 일요일
+    "alps.webp",       // 월요일
+    "tuscany.webp",    // 화요일
+    "provence.webp",   // 수요일
+    "hallstatt.webp",  // 목요일
+    "como.webp",       // 금요일
+    "rothenburg.webp"  // 토요일
 ];
 
 function displayLandscape() {
@@ -49,7 +29,7 @@ function displayLandscape() {
     const today = new Date();
     const day = today.getDay();
 
-    landscape.src = `./assets/images/${landscapes[day]}`;
+    landscape.src = `./assets/images/walnut/${landscapes[day]}`;
 }
 
 displayLandscape();
