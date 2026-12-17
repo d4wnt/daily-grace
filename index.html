@@ -20,7 +20,6 @@
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/style.css">
 
     <script src="./js/main.js" defer></script>
     <script src="./js/planner.js" defer></script>
@@ -477,77 +476,78 @@
         </form>
 
     </dialog>
-</body>
-<!-- Exercise Record Dialog -->
-<dialog id="record-dialog" aria-labelledby="record-title">
 
-    <div class="section-header">
-        <h2 id="record-title">운동 기록 추가</h2>
+    <!-- Exercise Record Dialog -->
+    <dialog id="record-dialog" aria-labelledby="record-title">
 
-        <button type="button" id="close-record" class="todo-delete" aria-label="닫기">
-            ×
-        </button>
-    </div>
+        <div class="section-header">
+            <h2 id="record-title">운동 기록 추가</h2>
 
-    <form id="record-form">
+            <button type="button" id="close-record" class="todo-delete" aria-label="닫기">
+                ×
+            </button>
+        </div>
 
-        <label for="record-date">운동 날짜</label>
+        <form id="record-form">
 
-        <input type="date" id="record-date" required>
+            <label for="record-date">운동 날짜</label>
 
-        <label for="record-minutes">운동 시간 (분)</label>
+            <input type="date" id="record-date" required>
 
-        <input type="number" id="record-minutes" min="10" max="1440" step="10" placeholder="예: 30" required>
+            <label for="record-minutes">운동 시간 (분)</label>
 
-        <p class="input-guide">
-            10분 단위로 입력해 주세요.
+            <input type="number" id="record-minutes" min="10" max="1440" step="10" placeholder="예: 30" required>
+
+            <p class="input-guide">
+                10분 단위로 입력해 주세요.
+            </p>
+
+            <div class="memo-actions">
+
+                <button type="button" id="cancel-record" class="btn-link">
+                    취소
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    저장
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Exercise History Dialog -->
+    <dialog id="history-dialog" aria-labelledby="history-title">
+
+        <div class="section-header">
+            <h2 id="history-title">운동 기록</h2>
+
+            <button type="button" id="close-history" class="todo-delete" aria-label="닫기">
+                ×
+            </button>
+        </div>
+
+        <ul id="exercise-history"></ul>
+
+        <p id="history-empty" class="empty-message">
+            아직 운동 기록이 없습니다.
         </p>
 
-        <div class="memo-actions">
+        <div class="reading-statistics">
+            <div>
+                <span>누적 운동 시간</span>
+                <strong id="total-exercise-time">0분</strong>
+            </div>
 
-            <button type="button" id="cancel-record" class="btn-link">
-                취소
-            </button>
-
-            <button type="submit" class="btn-primary">
-                저장
-            </button>
-
+            <div>
+                <span>누적 운동 일수</span>
+                <strong id="total-exercise-days">0일</strong>
+            </div>
         </div>
 
-    </form>
-
-</dialog>
-
-<!-- Exercise History Dialog -->
-<dialog id="history-dialog" aria-labelledby="history-title">
-
-    <div class="section-header">
-        <h2 id="history-title">운동 기록</h2>
-
-        <button type="button" id="close-history" class="todo-delete" aria-label="닫기">
-            ×
-        </button>
-    </div>
-
-    <ul id="exercise-history"></ul>
-
-    <p id="history-empty" class="empty-message">
-        아직 운동 기록이 없습니다.
-    </p>
-
-    <div class="reading-statistics">
-        <div>
-            <span>누적 운동 시간</span>
-            <strong id="total-exercise-time">0분</strong>
-        </div>
-
-        <div>
-            <span>누적 운동 일수</span>
-            <strong id="total-exercise-days">0일</strong>
-        </div>
-    </div>
-
-</dialog>
+    </dialog>
+</body>
 
 </html>
